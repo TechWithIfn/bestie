@@ -53,7 +53,7 @@ const Hero: React.FC = () => {
       {/* Background image */}
       {!imageError && (
         <img
-          src="https://postimg.cc/JG0dXL2W?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop"
+          src="https://i.postimg.cc/QNWhnrnW/IMG-20250910-WA0012.jpg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop"
           alt="Romantic backdrop"
           className="absolute inset-0 w-full h-full object-cover opacity-30"
           loading="eager"
@@ -103,7 +103,7 @@ const Hero: React.FC = () => {
               <div className="w-full h-full rounded-full bg-white dark:bg-gray-800 p-2 overflow-hidden">
                 {!imageError ? (
                   <img
-                    src="https://postimg.cc/pp5JxXSy?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop"
+                    src="https://i.postimg.cc/NMmCmbpL/IMG-20250823-220816-539.jpg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop"
                     alt="Shabnam - My Love"
                     className="w-full h-full object-cover rounded-full"
                     onError={() => setImageError(true)}
