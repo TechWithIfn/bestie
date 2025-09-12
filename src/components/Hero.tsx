@@ -9,13 +9,14 @@ const Hero: React.FC = () => {
   const [currentShayari, setCurrentShayari] = useState(0);
   const [imageError, setImageError] = useState(false);
 
-  const homeShayari = [
-    "Tum ho to sab kuchh hai, tum nahi to kuchh nahi",
-    "Tumhara pyaar hai jo mujhe zinda rakhe",
-    "Mohabbat mein tumhara naam hai, Shabnam",
-    "Dil mein bas tumhara khayal hai",
-    "Tum ho meri jaan, mera maal",
-  ];
+ const homeShayari = [
+  "Tum ho to sab kuch hai, tum nahi to kuch bhi nahi.",
+  "Tumhara pyaar hi hai jo mujhe hamesha wafadar banaye rakhta hai.",
+  "Mohabbat ke har lafz mein sirf tumhara naam, Shabnam, likha hai.",
+  "Mere dil mein sirf tumhari tasveer, tumhari yaad aur tumhara khayal basa hai.",
+  "Tum meri jaan ho, mera sukoon ho… meri zindagi ka wo hissa, jahan main khud ko poora mehsoos karta hoon."
+];
+
 
   // Floating particles effect
   useEffect(() => {
@@ -52,7 +53,7 @@ const Hero: React.FC = () => {
       {/* Background image */}
       {!imageError && (
         <img
-          src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop"
+          src="https://postimg.cc/JG0dXL2W?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop"
           alt="Romantic backdrop"
           className="absolute inset-0 w-full h-full object-cover opacity-30"
           loading="eager"
@@ -102,7 +103,7 @@ const Hero: React.FC = () => {
               <div className="w-full h-full rounded-full bg-white dark:bg-gray-800 p-2 overflow-hidden">
                 {!imageError ? (
                   <img
-                    src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop"
+                    src="https://postimg.cc/pp5JxXSy?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop"
                     alt="Shabnam - My Love"
                     className="w-full h-full object-cover rounded-full"
                     onError={() => setImageError(true)}
