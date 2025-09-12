@@ -26,7 +26,7 @@ const Hero: React.FC = () => {
         y: Math.random() * 100,
         size: Math.random() * 4 + 2,
       };
-      setParticles((prev) => [...prev.slice(-20), newParticle]); // keep only last 20
+      setParticles((prev) => [...prev.slice(-20), newParticle]);
     }, 300);
 
     return () => clearInterval(interval);
@@ -46,15 +46,15 @@ const Hero: React.FC = () => {
       id="hero"
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 bg-black"
     >
-      {/* Background overlay */}
-      <div className="absolute inset-0 bg-black/40 z-0" />
+      {/* Background overlay gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80 z-0" />
 
       {/* Background image */}
       {!imageError && (
         <img
           src="https://i.postimg.cc/QNWhnrnW/IMG-20250910-WA0012.jpg"
           alt="Romantic backdrop"
-          className="absolute inset-0 w-full h-full object-contain md:object-cover opacity-30 z-0"
+          className="absolute inset-0 w-full h-full object-cover opacity-40 z-0"
           loading="eager"
           decoding="async"
           onError={() => setImageError(true)}
@@ -93,12 +93,12 @@ const Hero: React.FC = () => {
           transition={{ duration: 1 }}
           className="mb-8"
         >
-          <div className="relative mx-auto w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-pink-400 shadow-lg bg-black">
+          <div className="relative mx-auto w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-pink-400 shadow-xl bg-black">
             {!imageError ? (
               <img
                 src="https://i.postimg.cc/NMmCmbpL/IMG-20250823-220816-539.jpg"
                 alt="Shabnam - My Love"
-                className="w-full h-full object-contain"
+                className="w-full h-full object-cover"
                 onError={() => setImageError(true)}
               />
             ) : (
