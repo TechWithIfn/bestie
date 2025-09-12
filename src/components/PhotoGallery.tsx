@@ -12,13 +12,15 @@ const FavoriteDress: React.FC = () => {
     {
       id: 1,
       name: 'Red Saree',
-      description: 'You look like a goddess in this beautiful red saree, my heart skips a beat every time I see you in it.',
+      description:
+        'You look like a goddess in this beautiful red saree, my heart skips a beat every time I see you in it.',
       image: 'https://i.postimg.cc/j5SRWWw2/IMG-20250910-WA0011.jpg',
     },
     {
       id: 2,
       name: 'Blue Kurti',
-      description: 'This blue kurti makes your eyes shine brighter than the stars.',
+      description:
+        'This blue kurti makes your eyes shine brighter than the stars.',
       image: 'https://i.postimg.cc/GhF351Cc/IMG-20250904-WA0017.jpg',
     },
     {
@@ -196,15 +198,22 @@ const FavoriteDress: React.FC = () => {
 
   const navigateDress = (direction: 'prev' | 'next') => {
     if (!selectedDress) return;
-    const currentIndex = favoriteDresses.findIndex(d => d.id === selectedDress.id);
-    const newIndex = direction === 'prev'
-      ? (currentIndex - 1 + favoriteDresses.length) % favoriteDresses.length
-      : (currentIndex + 1) % favoriteDresses.length;
+    const currentIndex = favoriteDresses.findIndex(
+      (d) => d.id === selectedDress.id
+    );
+    const newIndex =
+      direction === 'prev'
+        ? (currentIndex - 1 + favoriteDresses.length) %
+          favoriteDresses.length
+        : (currentIndex + 1) % favoriteDresses.length;
     setSelectedDress(favoriteDresses[newIndex]);
   };
 
   return (
-    <section id="gallery" className="py-12 sm:py-20 px-2 sm:px-4 lg:px-8 bg-gradient-to-br from-rose-50 to-purple-100 dark:from-purple-900 dark:to-gray-900 w-full overflow-x-hidden">
+    <section
+      id="gallery"
+      className="py-12 sm:py-20 px-2 sm:px-4 lg:px-8 bg-gradient-to-br from-rose-50 to-purple-100 dark:from-purple-900 dark:to-gray-900 w-full overflow-x-hidden"
+    >
       <div className="max-w-7xl mx-auto w-full">
         <motion.div
           ref={ref}
@@ -280,10 +289,11 @@ const FavoriteDress: React.FC = () => {
               className="relative max-w-4xl w-full bg-white dark:bg-gray-900 rounded-2xl overflow-hidden mx-4"
               onClick={(e) => e.stopPropagation()}
             >
+              {/* FIXED IMAGE */}
               <img
                 src={selectedDress.image}
                 alt={selectedDress.name}
-                className="w-full h-64 md:h-80 object-cover optimized-image"
+                className="w-full max-h-[80vh] object-contain mx-auto bg-black"
                 loading="eager"
               />
               <div className="absolute top-4 right-4">
@@ -297,7 +307,9 @@ const FavoriteDress: React.FC = () => {
                 </motion.button>
               </div>
               <div className="p-6">
-                <h3 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mb-4">{selectedDress.name}</h3>
+                <h3 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mb-4">
+                  {selectedDress.name}
+                </h3>
                 <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
                   {selectedDress.description}
                 </p>
