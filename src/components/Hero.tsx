@@ -9,14 +9,13 @@ const Hero: React.FC = () => {
   const [currentShayari, setCurrentShayari] = useState(0);
   const [imageError, setImageError] = useState(false);
 
- const homeShayari = [
-  "Tum ho to sab kuch hai, tum nahi to kuch bhi nahi.",
-  "Tumhara pyaar hi hai jo mujhe hamesha wafadar banaye rakhta hai.",
-  "Mohabbat ke har lafz mein sirf tumhara naam, Shabnam, likha hai.",
-  "Mere dil mein sirf tumhari tasveer, tumhari yaad aur tumhara khayal basa hai.",
-  "Tum meri jaan ho, mera sukoon ho… meri zindagi ka wo hissa, jahan main khud ko poora mehsoos karta hoon."
-];
-
+  const homeShayari = [
+    "Tum ho to sab kuch hai, tum nahi to kuch bhi nahi.",
+    "Tumhara pyaar hi hai jo mujhe hamesha wafadar banaye rakhta hai.",
+    "Mohabbat ke har lafz mein sirf tumhara naam, Shabnam, likha hai.",
+    "Mere dil mein sirf tumhari tasveer, tumhari yaad aur tumhara khayal basa hai.",
+    "Tum meri jaan ho, mera sukoon ho… meri zindagi ka wo hissa, jahan main khud ko poora mehsoos karta hoon."
+  ];
 
   // Floating particles effect
   useEffect(() => {
@@ -45,17 +44,17 @@ const Hero: React.FC = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 bg-gradient-to-br from-rose-400 via-pink-500 to-purple-600 dark:from-purple-900 dark:via-rose-900 dark:to-pink-900 w-full"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 bg-black"
     >
       {/* Background overlay */}
-      <div className="absolute inset-0 bg-black/20" />
+      <div className="absolute inset-0 bg-black/40 z-0" />
 
       {/* Background image */}
       {!imageError && (
         <img
-          src="https://i.postimg.cc/QNWhnrnW/IMG-20250910-WA0012.jpg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop"
+          src="https://i.postimg.cc/QNWhnrnW/IMG-20250910-WA0012.jpg"
           alt="Romantic backdrop"
-          className="absolute inset-0 w-full h-full object-cover opacity-30"
+          className="absolute inset-0 w-full h-full object-contain md:object-cover opacity-30 z-0"
           loading="eager"
           decoding="async"
           onError={() => setImageError(true)}
@@ -73,7 +72,7 @@ const Hero: React.FC = () => {
             y: [0, -200],
           }}
           transition={{ duration: 4, ease: "easeOut" }}
-          className="absolute pointer-events-none"
+          className="absolute pointer-events-none z-10"
           style={{
             left: `${particle.x}%`,
             top: `${particle.y}%`,
@@ -86,7 +85,7 @@ const Hero: React.FC = () => {
       ))}
 
       {/* Content */}
-      <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+      <div className="relative z-20 text-center text-white px-4 max-w-4xl mx-auto">
         {/* Profile Image */}
         <motion.div
           initial={{ opacity: 0, scale: 0.5 }}
@@ -94,27 +93,19 @@ const Hero: React.FC = () => {
           transition={{ duration: 1 }}
           className="mb-8"
         >
-          <div className="relative mx-auto w-40 h-40 md:w-48 md:h-48">
-            <motion.div
-              animate={{ rotate: [0, 360] }}
-              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-0 rounded-full bg-gradient-to-r from-rose-400 via-pink-500 to-purple-500 p-2"
-            >
-              <div className="w-full h-full rounded-full bg-white dark:bg-gray-800 p-2 overflow-hidden">
-                {!imageError ? (
-                  <img
-                    src="https://i.postimg.cc/NMmCmbpL/IMG-20250823-220816-539.jpg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop"
-                    alt="Shabnam - My Love"
-                    className="w-full h-full object-cover rounded-full"
-                    onError={() => setImageError(true)}
-                  />
-                ) : (
-                  <div className="flex items-center justify-center w-full h-full">
-                    <Heart className="w-16 h-16 text-rose-500 fill-rose-400" />
-                  </div>
-                )}
+          <div className="relative mx-auto w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-pink-400 shadow-lg bg-black">
+            {!imageError ? (
+              <img
+                src="https://i.postimg.cc/NMmCmbpL/IMG-20250823-220816-539.jpg"
+                alt="Shabnam - My Love"
+                className="w-full h-full object-contain"
+                onError={() => setImageError(true)}
+              />
+            ) : (
+              <div className="flex items-center justify-center w-full h-full">
+                <Heart className="w-16 h-16 text-rose-500 fill-rose-400" />
               </div>
-            </motion.div>
+            )}
           </div>
         </motion.div>
 
