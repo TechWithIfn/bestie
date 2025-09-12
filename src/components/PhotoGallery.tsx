@@ -146,20 +146,13 @@ const FavoriteDress: React.FC = () => {
             >
               {/* Dress Image */}
               <div className="relative h-48 sm:h-56 md:h-64 overflow-hidden w-full">
-                {!imageError[dress.id] ? (
-                  <img
-                    src={dress.image}
-                    alt={dress.name}
-                    onError={() => setImageError(prev => ({ ...prev, [dress.id]: true }))}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 optimized-image max-w-full"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  <div className="flex items-center justify-center w-full h-full bg-gray-200 dark:bg-gray-700">
-                    <ImageOff className="w-10 h-10 text-gray-500" />
-                  </div>
-                )}
+                <img
+                  src={dress.image}
+                  alt={dress.name}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 optimized-image max-w-full"
+                  loading="lazy"
+                  decoding="async"
+                />
                 
                 {/* Occasion Badge */}
                 <div className="absolute top-3 left-3 bg-pink-500/90 text-white px-3 py-1 rounded-full text-sm font-medium flex items-center space-x-1">
@@ -215,19 +208,12 @@ const FavoriteDress: React.FC = () => {
               className="relative max-w-4xl w-full bg-white dark:bg-gray-900 rounded-2xl overflow-hidden mx-4"
               onClick={(e) => e.stopPropagation()}
             >
-              {!imageError[selectedDress.id] ? (
-                <img
-                  src={selectedDress.image}
-                  alt={selectedDress.name}
-                  onError={() => setImageError(prev => ({ ...prev, [selectedDress.id]: true }))}
-                  className="w-full h-64 md:h-80 object-cover optimized-image"
-                  loading="eager"
-                />
-              ) : (
-                <div className="flex items-center justify-center w-full h-64 md:h-80 bg-gray-200 dark:bg-gray-700">
-                  <ImageOff className="w-12 h-12 text-gray-500" />
-                </div>
-              )}
+              <img
+                src={selectedDress.image}
+                alt={selectedDress.name}
+                className="w-full h-64 md:h-80 object-cover optimized-image"
+                loading="eager"
+              />
               
               <div className="absolute top-4 right-4">
                 <motion.button
