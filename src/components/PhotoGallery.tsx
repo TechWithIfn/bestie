@@ -1,113 +1,205 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, Star, Sparkles, Crown, X, ChevronLeft, ChevronRight, Shirt, Gem, ImageOff } from 'lucide-react';
+import { Heart, Sparkles, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useInView } from 'react-intersection-observer';
 import { DressItem } from '../types';
 
 const FavoriteDress: React.FC = () => {
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
   const [selectedDress, setSelectedDress] = useState<DressItem | null>(null);
-  const [imageError, setImageError] = useState<{ [key: number]: boolean }>({});
 
   const favoriteDresses: DressItem[] = [
     {
       id: 1,
       name: 'Red Saree',
-      description: 'You look like a goddess in this beautiful red saree, my heart skips a beat every time I see you in it. The way the fabric flows around you is pure poetry in motion.',
-      image: 'https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
-      occasion: 'Traditional'
+      description: 'You look like a goddess in this beautiful red saree, my heart skips a beat every time I see you in it.',
+      image: 'https://i.postimg.cc/j5SRWWw2/IMG-20250910-WA0011.jpg',
     },
     {
       id: 2,
       name: 'Blue Kurti',
-      description: 'This blue kurti makes your eyes shine brighter than the stars. The color complements your beautiful complexion perfectly.',
-      image: 'https://images.pexels.com/photos/1040945/pexels-photo-1040945.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
-      occasion: 'Casual'
+      description: 'This blue kurti makes your eyes shine brighter than the stars.',
+      image: 'https://i.postimg.cc/GhF351Cc/IMG-20250904-WA0017.jpg',
     },
     {
       id: 3,
       name: 'Pink Lehenga',
-      description: 'In this pink lehenga, you are the most beautiful princess in the world. Every twirl makes my heart dance with joy.',
-      image: 'https://images.pexels.com/photos/1043473/pexels-photo-1043473.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
-      occasion: 'Festival'
+      description: 'In this pink lehenga, you are the most beautiful princess in the world.',
+      image: 'https://i.postimg.cc/6qR6Kk4f/IMG-20250904-WA0018.jpg',
     },
     {
       id: 4,
       name: 'White Dress',
-      description: 'Pure and elegant, just like your beautiful soul. This dress makes you look like an angel who came down from heaven.',
-      image: 'https://images.pexels.com/photos/1040881/pexels-photo-1040881.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
-      occasion: 'Party'
+      description: 'Pure and elegant, just like your beautiful soul.',
+      image: 'https://i.postimg.cc/xTDT51Bx/IMG-20250904-WA0019.jpg',
     },
     {
       id: 5,
       name: 'Yellow Suit',
-      description: 'Bright like sunshine, you light up my entire world when you wear this. Your radiance is unmatched.',
-      image: 'https://images.pexels.com/photos/1043475/pexels-photo-1043475.jpeg',
-      occasion: 'Office'
+      description: 'Bright like sunshine, you light up my entire world when you wear this.',
+      image: 'https://i.postimg.cc/kMtgWbYR/IMG-20250904-WA0029.jpg',
     },
     {
       id: 6,
       name: 'Green Anarkali',
-      description: 'Royal and graceful, you are my queen in every outfit. This green brings out the natural beauty in your eyes.',
-      image: 'https://images.pexels.com/photos/1040944/pexels-photo-1040944.jpeg',
-      occasion: 'Wedding'
+      description: 'Royal and graceful, you are my queen in every outfit.',
+      image: 'https://i.postimg.cc/63F6DWqQ/IMG-20250910-WA0012.jpg',
     },
     {
       id: 7,
       name: 'Black Evening Gown',
-      description: 'Sophisticated and stunning, you take my breath away in this elegant black gown. Pure class and beauty.',
-      image: 'https://images.pexels.com/photos/1043476/pexels-photo-1043476.jpeg',
-      occasion: 'Formal'
+      description: 'Sophisticated and stunning, you take my breath away in this elegant black gown.',
+      image: 'https://i.postimg.cc/jSvxRQ2m/IMG-20250829-133244-131.jpg',
     },
     {
       id: 8,
       name: 'Floral Maxi Dress',
-      description: 'Like a garden in bloom, this floral dress makes you look fresh and vibrant. Nature itself envies your beauty.',
-      image: 'https://images.pexels.com/photos/1040946/pexels-photo-1040946.jpeg',
-      occasion: 'Summer'
+      description: 'Like a garden in bloom, this floral dress makes you look fresh and vibrant.',
+      image: 'https://i.postimg.cc/QdjNLn8c/IMG-20250829-133246-858.jpg',
     },
     {
       id: 9,
       name: 'Purple Sharara',
-      description: 'Majestic and regal, this purple sharara makes you look like royalty. The color of luxury suits you perfectly.',
-      image: 'https://images.pexels.com/photos/1043477/pexels-photo-1043477.jpeg',
-      occasion: 'Celebration'
+      description: 'Majestic and regal, this purple sharara makes you look like royalty.',
+      image: 'https://i.postimg.cc/W1y5yxyh/20250804-201329.jpg',
     },
     {
       id: 10,
       name: 'Denim Jacket & Jeans',
-      description: 'Casual yet chic, you make even simple outfits look extraordinary. Your natural beauty shines through everything.',
-      image: 'https://images.pexels.com/photos/1040947/pexels-photo-1040947.jpeg',
-      occasion: 'Casual'
-    }
+      description: 'Casual yet chic, you make even simple outfits look extraordinary.',
+      image: 'https://i.postimg.cc/W1z9XsXB/20250804-201446.jpg',
+    },
+    {
+      id: 11,
+      name: 'Orange Saree',
+      description: 'The vibrant orange saree reflects your bold and radiant personality.',
+      image: 'https://i.postimg.cc/TPD1HdR3/sample1.jpg',
+    },
+    {
+      id: 12,
+      name: 'Golden Lehenga',
+      description: 'You shine brighter than the stars in this golden lehenga.',
+      image: 'https://i.postimg.cc/7Y7dhbkb/sample2.jpg',
+    },
+    {
+      id: 13,
+      name: 'Sky Blue Dress',
+      description: 'As calm and beautiful as the clear sky.',
+      image: 'https://i.postimg.cc/P5FJH9tD/sample3.jpg',
+    },
+    {
+      id: 14,
+      name: 'Red Anarkali',
+      description: 'A symbol of love and elegance, you look mesmerizing in red.',
+      image: 'https://i.postimg.cc/7PtXGkRk/sample4.jpg',
+    },
+    {
+      id: 15,
+      name: 'White Gown',
+      description: 'An angel on earth, pure beauty.',
+      image: 'https://i.postimg.cc/mkc6Vqcw/sample5.jpg',
+    },
+    {
+      id: 16,
+      name: 'Pink Suit',
+      description: 'Sweet and graceful, pink is made for you.',
+      image: 'https://i.postimg.cc/Zqz9Ygfd/sample6.jpg',
+    },
+    {
+      id: 17,
+      name: 'Silver Dress',
+      description: 'Elegant and sparkling like the moonlight.',
+      image: 'https://i.postimg.cc/3w6xJTxM/sample7.jpg',
+    },
+    {
+      id: 18,
+      name: 'Peach Saree',
+      description: 'Soft and soothing, just like your smile.',
+      image: 'https://i.postimg.cc/vHxkR7y2/sample8.jpg',
+    },
+    {
+      id: 19,
+      name: 'Brown Kurti',
+      description: 'Simple yet classy, your charm is unmatched.',
+      image: 'https://i.postimg.cc/28CJr5cR/sample9.jpg',
+    },
+    {
+      id: 20,
+      name: 'Teal Lehenga',
+      description: 'Unique and refreshing, teal enhances your glow.',
+      image: 'https://i.postimg.cc/KYgTwWpr/sample10.jpg',
+    },
+    {
+      id: 21,
+      name: 'Grey Dress',
+      description: 'Graceful and serene, you carry elegance everywhere.',
+      image: 'https://i.postimg.cc/wBTTtpm1/sample11.jpg',
+    },
+    {
+      id: 22,
+      name: 'Lavender Saree',
+      description: 'Lavender makes you look divine and magical.',
+      image: 'https://i.postimg.cc/Jz2WFzv0/sample12.jpg',
+    },
+    {
+      id: 23,
+      name: 'Navy Blue Gown',
+      description: 'Royal and timeless, you shine in navy blue.',
+      image: 'https://i.postimg.cc/T2rxN7mN/sample13.jpg',
+    },
+    {
+      id: 24,
+      name: 'Golden Suit',
+      description: 'Like royalty, golden makes you look majestic.',
+      image: 'https://i.postimg.cc/pL7H4M4C/sample14.jpg',
+    },
+    {
+      id: 25,
+      name: 'Green Saree',
+      description: 'Refreshing and beautiful, nature itself envies you.',
+      image: 'https://i.postimg.cc/s2pbVjDL/sample15.jpg',
+    },
+    {
+      id: 26,
+      name: 'Black Kurti',
+      description: 'Bold and stylish, black makes you stand out.',
+      image: 'https://i.postimg.cc/YSG8vynJ/sample16.jpg',
+    },
+    {
+      id: 27,
+      name: 'Silver Lehenga',
+      description: 'Shiny and gorgeous, you look ethereal.',
+      image: 'https://i.postimg.cc/Qd7rkY4j/sample17.jpg',
+    },
+    {
+      id: 28,
+      name: 'Pink Gown',
+      description: 'Soft yet elegant, pink gown enhances your beauty.',
+      image: 'https://i.postimg.cc/4NRY5VxH/sample18.jpg',
+    },
+    {
+      id: 29,
+      name: 'Yellow Saree',
+      description: 'Bright like the sun, you light up everything.',
+      image: 'https://i.postimg.cc/L5V6TQ8d/sample19.jpg',
+    },
+    {
+      id: 30,
+      name: 'Classic Red Dress',
+      description: 'Timeless and bold, red is forever your color.',
+      image: 'https://i.postimg.cc/HLTrz9fK/sample20.jpg',
+    },
   ];
 
-  const getOccasionIcon = (occasion: string) => {
-    switch (occasion) {
-      case 'Traditional': return <Star className="w-5 h-5" />;
-      case 'Festival': return <Sparkles className="w-5 h-5" />;
-      case 'Wedding': return <Crown className="w-5 h-5" />;
-      case 'Formal': return <Gem className="w-5 h-5" />;
-      default: return <Shirt className="w-5 h-5" />;
-    }
-  };
-
-  const openDressModal = (dress: DressItem) => {
-    setSelectedDress(dress);
-  };
-
-  const closeDressModal = () => {
-    setSelectedDress(null);
-  };
+  const openDressModal = (dress: DressItem) => setSelectedDress(dress);
+  const closeDressModal = () => setSelectedDress(null);
 
   const navigateDress = (direction: 'prev' | 'next') => {
     if (!selectedDress) return;
-    
     const currentIndex = favoriteDresses.findIndex(d => d.id === selectedDress.id);
-    const newIndex = direction === 'prev' 
+    const newIndex = direction === 'prev'
       ? (currentIndex - 1 + favoriteDresses.length) % favoriteDresses.length
       : (currentIndex + 1) % favoriteDresses.length;
-    
     setSelectedDress(favoriteDresses[newIndex]);
   };
 
@@ -136,15 +228,10 @@ const FavoriteDress: React.FC = () => {
               initial={{ opacity: 0, y: 50, rotateY: -15 }}
               animate={inView ? { opacity: 1, y: 0, rotateY: 0 } : {}}
               transition={{ duration: 0.8, delay: index * 0.1 }}
-              whileHover={{ 
-                scale: 1.05,
-                rotateY: 5,
-                z: 50,
-              }}
+              whileHover={{ scale: 1.05, rotateY: 5, z: 50 }}
               className="group relative bg-white dark:bg-gray-800 rounded-xl sm:rounded-2xl shadow-xl overflow-hidden border border-rose-200 dark:border-purple-700 cursor-pointer w-full"
               onClick={() => openDressModal(dress)}
             >
-              {/* Dress Image */}
               <div className="relative h-48 sm:h-56 md:h-64 overflow-hidden w-full">
                 <img
                   src={dress.image}
@@ -153,14 +240,6 @@ const FavoriteDress: React.FC = () => {
                   loading="lazy"
                   decoding="async"
                 />
-                
-                {/* Occasion Badge */}
-                <div className="absolute top-3 left-3 bg-pink-500/90 text-white px-3 py-1 rounded-full text-sm font-medium flex items-center space-x-1">
-                  {getOccasionIcon(dress.occasion)}
-                  <span className="hidden sm:inline">{dress.occasion}</span>
-                </div>
-
-                {/* Sparkle Effect */}
                 <motion.div
                   className="absolute top-3 right-3 opacity-0 group-hover:opacity-100"
                   animate={{ rotate: [0, 180, 360] }}
@@ -168,12 +247,8 @@ const FavoriteDress: React.FC = () => {
                 >
                   <Sparkles className="w-6 h-6 text-yellow-300 fill-yellow-200" />
                 </motion.div>
-
-                {/* Gradient Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
-
-              {/* Content */}
               <div className="p-4">
                 <h3 className="text-lg font-bold text-gray-800 dark:text-white mb-2 flex items-center">
                   {dress.name}
@@ -183,15 +258,12 @@ const FavoriteDress: React.FC = () => {
                   {dress.description}
                 </p>
               </div>
-
-              {/* Glow Effect */}
               <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-pink-400/20 to-purple-400/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
             </motion.div>
           ))}
         </div>
       </div>
 
-      {/* Dress Modal */}
       <AnimatePresence>
         {selectedDress && (
           <motion.div
@@ -214,7 +286,6 @@ const FavoriteDress: React.FC = () => {
                 className="w-full h-64 md:h-80 object-cover optimized-image"
                 loading="eager"
               />
-              
               <div className="absolute top-4 right-4">
                 <motion.button
                   whileHover={{ scale: 1.1 }}
@@ -225,19 +296,12 @@ const FavoriteDress: React.FC = () => {
                   <X className="w-6 h-6" />
                 </motion.button>
               </div>
-
               <div className="p-6">
-                <div className="flex items-center mb-4">
-                  {getOccasionIcon(selectedDress.occasion)}
-                  <span className="ml-2 text-pink-600 dark:text-pink-400 font-medium">{selectedDress.occasion}</span>
-                </div>
                 <h3 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mb-4">{selectedDress.name}</h3>
                 <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
                   {selectedDress.description}
                 </p>
               </div>
-
-              {/* Navigation */}
               <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
@@ -246,7 +310,6 @@ const FavoriteDress: React.FC = () => {
               >
                 <ChevronLeft className="w-6 h-6" />
               </motion.button>
-
               <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
