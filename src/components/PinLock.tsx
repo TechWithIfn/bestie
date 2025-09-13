@@ -1,46 +1,50 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, Lock, Sparkles } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Heart, Lock, Sparkles } from "lucide-react";
 
 interface PinLockProps {
   onUnlock: () => void;
 }
 
 const PinLock: React.FC<PinLockProps> = ({ onUnlock }) => {
-  const [pin, setPin] = useState('');
-  const [error, setError] = useState('');
+  const [pin, setPin] = useState("");
+  const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [hearts, setHearts] = useState<Array<{ id: number; x: number; y: number; size: number }>>([]);
+  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [hearts, setHearts] = useState<
+    Array<{ id: number; x: number; y: number; size: number }>
+  >([]);
 
-  const correctPin = '2003';
+  const correctPin = "2003";
 
+  // Floating sparkles
   useEffect(() => {
     const interval = setInterval(() => {
       const newHeart = {
         id: Date.now(),
         x: Math.random() * 100,
         y: Math.random() * 100,
-        size: Math.random() * 4 + 2,
+        size: Math.random() * 5 + 2,
       };
-      setHearts(prev => [...prev.slice(-20), newHeart]);
-    }, 500);
-
+      setHearts((prev) => [...prev.slice(-25), newHeart]);
+    }, 600);
     return () => clearInterval(interval);
   }, []);
 
   const handlePinChange = (value: string) => {
     if (value.length <= 4 && /^\d*$/.test(value)) {
       setPin(value);
-      setError('');
-      
+      setError("");
+
       if (value.length === 4) {
         setIsLoading(true);
         setTimeout(() => {
           if (value === correctPin) {
-            onUnlock();
+            setIsUnlocked(true);
+            setTimeout(() => onUnlock(), 1500); // smooth exit
           } else {
-            setError('Galat PIN! Try again, my love 💕');
-            setPin('');
+            setError("Galat PIN! Try again, my love 💕");
+            setPin("");
             setIsLoading(false);
           }
         }, 1000);
@@ -56,27 +60,27 @@ const PinLock: React.FC<PinLockProps> = ({ onUnlock }) => {
 
   const clearPin = () => {
     if (!isLoading) {
-      setPin('');
-      setError('');
+      setPin("");
+      setError("");
     }
   };
 
   const handleBackspace = () => {
     if (!isLoading) {
-      setPin(prev => prev.slice(0, -1));
-      setError('');
+      setPin((prev) => prev.slice(0, -1));
+      setError("");
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-gradient-to-br from-rose-400 via-pink-500 to-purple-600 dark:from-purple-900 dark:via-rose-900 dark:to-pink-900 overflow-hidden min-h-screen w-full">
-      {/* Animated Hearts Background */}
+    <div className="fixed inset-0 z-50 bg-gradient-to-br from-rose-500 via-pink-600 to-purple-700 dark:from-purple-900 dark:via-rose-900 dark:to-pink-900 overflow-hidden min-h-screen w-full">
+      {/* Floating Sparkles */}
       <AnimatePresence>
         {hearts.map((heart) => (
           <motion.div
             key={heart.id}
             initial={{ opacity: 0, scale: 0 }}
-            animate={{ 
+            animate={{
               opacity: [0, 1, 0],
               scale: [0, 1, 0],
               y: [0, -200],
@@ -84,8 +88,8 @@ const PinLock: React.FC<PinLockProps> = ({ onUnlock }) => {
             exit={{ opacity: 0 }}
             transition={{ duration: 4, ease: "easeOut" }}
             className="absolute pointer-events-none"
-            style={{ 
-              left: `${heart.x}%`, 
+            style={{
+              left: `${heart.x}%`,
               top: `${heart.y}%`,
               width: heart.size,
               height: heart.size,
@@ -96,86 +100,53 @@ const PinLock: React.FC<PinLockProps> = ({ onUnlock }) => {
         ))}
       </AnimatePresence>
 
-      {/* Stars */}
-      <div className="absolute inset-0">
-        {[...Array(50)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-1 h-1 bg-white rounded-full"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              opacity: [0.3, 1, 0.3],
-              scale: [0.8, 1.2, 0.8],
-            }}
-            transition={{
-              duration: 2 + Math.random() * 2,
-              repeat: Infinity,
-              delay: Math.random() * 2,
-            }}
-          />
-        ))}
-      </div>
-
       {/* Lock Screen Content */}
-      <div className="relative z-10 min-h-screen flex items-center justify-center p-2 sm:p-4 md:p-6 w-full">
+      <div className="relative z-10 min-h-screen flex items-center justify-center p-4">
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, y: 50 }}
+          initial={{ opacity: 0, scale: 0.8, y: 40 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
-          className="pin-lock-container rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-2xl w-full max-w-xs sm:max-w-sm md:max-w-md mx-2 sm:mx-4"
+          transition={{ duration: 1 }}
+          className="rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl w-full max-w-xs sm:max-w-sm md:max-w-md backdrop-blur-lg bg-white/10 border border-white/20"
         >
-          <motion.div
-            animate={{ rotate: [0, 5, -5, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="text-center mb-4 sm:mb-6 md:mb-8"
-          >
+          {/* Title */}
+          <div className="text-center mb-6">
             <motion.div
               animate={isLoading ? { scale: [1, 1.2, 1] } : {}}
-              transition={{ duration: 0.5, repeat: Infinity }}
+              transition={{ duration: 0.6, repeat: Infinity }}
             >
-              <Lock className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 text-white mx-auto mb-3 sm:mb-4" />
+              <Lock className="w-14 h-14 sm:w-16 sm:h-16 text-white mx-auto mb-4" />
             </motion.div>
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-2 font-playfair">For My Beautiful Shabnam</h1>
-            <p className="text-sm sm:text-base text-white/90 font-dancing">Enter the special year we met 💕</p>
-            <p className="text-white/70 text-xs sm:text-sm mt-1 sm:mt-2 italic">Hint: The year that changed everything ✨</p>
-          </motion.div>
+            <h1 className="text-2xl md:text-3xl font-bold text-white font-playfair">
+              For My Beautiful Shabnam
+            </h1>
+            <p className="text-sm text-white/90 font-dancing mt-1">
+              Enter the year we met 💕
+            </p>
+            <p className="text-xs text-white/70 italic mt-1">
+              Hint: The year that changed everything ✨
+            </p>
+          </div>
 
-          {/* PIN Input Display */}
-          <div className="flex justify-center gap-2 sm:gap-3 md:gap-4 mb-4 sm:mb-6">
+          {/* PIN Dots */}
+          <div className="flex justify-center gap-3 mb-6">
             {[...Array(4)].map((_, i) => (
               <motion.div
                 key={i}
-                initial={false}
                 animate={{
                   scale: pin.length === i ? 1.2 : 1,
-                  backgroundColor: pin.length > i ? '#ec4899' : 'rgba(255,255,255,0.1)',
-                  borderColor: pin.length === i ? '#ec4899' : 'rgba(255,255,255,0.3)',
+                  backgroundColor:
+                    pin.length > i ? "#ec4899" : "rgba(255,255,255,0.15)",
                 }}
-                className={`pin-input-dot w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center text-white text-lg sm:text-xl font-bold ${pin.length > i ? 'filled' : ''}`}
+                className="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl font-bold border border-white/40"
               >
-                {pin.length > i ? (
-                  <motion.span
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    className="text-xl sm:text-2xl"
-                  >
-                    •
-                  </motion.span>
-                ) : ''}
+                {pin.length > i ? "•" : ""}
               </motion.div>
             ))}
           </div>
 
-          {/* Loading State */}
+          {/* Loading */}
           {isLoading && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-center mb-4"
-            >
+            <div className="text-center mb-4">
               <motion.div
                 animate={{ rotate: 360 }}
                 transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
@@ -184,78 +155,63 @@ const PinLock: React.FC<PinLockProps> = ({ onUnlock }) => {
                 <Heart className="w-8 h-8 text-rose-300 fill-rose-200" />
               </motion.div>
               <p className="text-white/80 mt-2">Checking... 💕</p>
-            </motion.div>
+            </div>
           )}
 
+          {/* Error */}
           {error && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-center mb-4"
-            >
-              <p className="text-red-200 font-medium bg-red-500/20 rounded-lg p-3">
-                {error}
-              </p>
-            </motion.div>
+            <p className="text-center text-red-200 font-medium bg-red-500/20 rounded-lg p-2 mb-4">
+              {error}
+            </p>
           )}
 
-          {/* PIN Keypad */}
-          <div className="grid grid-cols-3 gap-2 sm:gap-3 md:gap-4 mb-4 sm:mb-6">
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 'clear', 0, 'back'].map((key, i) => (
+          {/* Keypad */}
+          <div className="grid grid-cols-3 gap-3 mb-6">
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9, "clear", 0, "back"].map((key, i) => (
               <motion.button
                 key={i}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                whileTap={{ scale: 0.9 }}
                 onClick={() => {
-                  if (key === 'clear') {
-                    clearPin();
-                  } else if (key === 'back') {
-                    handleBackspace();
-                  } else {
-                    handleKeyPress(key.toString());
-                  }
+                  if (key === "clear") clearPin();
+                  else if (key === "back") handleBackspace();
+                  else handleKeyPress(key.toString());
                 }}
                 disabled={isLoading}
-                className={`pin-keypad-button h-10 sm:h-12 md:h-14 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base md:text-lg ${
-                  typeof key === 'number'
-                    ? 'text-white' 
-                    : key === 'clear'
-                    ? 'text-red-200 text-xs sm:text-sm'
-                    : 'text-orange-200 text-xs sm:text-sm'
-                } ${isLoading ? 'opacity-50 cursor-not-allowed' : ''}`}
+                className={`h-12 sm:h-14 md:h-16 rounded-xl font-bold shadow-md ${
+                  typeof key === "number"
+                    ? "bg-gradient-to-br from-pink-400 to-rose-500 text-white"
+                    : key === "clear"
+                    ? "bg-red-500/30 text-red-100 text-sm"
+                    : "bg-orange-500/30 text-orange-100 text-sm"
+                } ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
               >
-                {key === 'clear' ? 'Clear' : key === 'back' ? '←' : key}
+                {key === "clear" ? "Clear" : key === "back" ? "←" : key}
               </motion.button>
             ))}
           </div>
 
-          {/* Success Animation */}
-          {pin === correctPin && (
+          {/* Success */}
+          {isUnlocked && (
             <motion.div
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 1, scale: 1 }}
               className="text-center"
             >
-              <motion.div
-                animate={{ scale: [1, 1.3, 1] }}
-                transition={{ duration: 0.5, repeat: 3 }}
-              >
-                <Heart className="w-12 h-12 text-green-400 fill-green-300 mx-auto mb-2" />
-              </motion.div>
-              <p className="text-green-200 font-bold">Welcome, my love! 💕</p>
+              <Heart className="w-12 h-12 text-green-400 fill-green-300 mx-auto mb-2" />
+              <p className="text-green-200 font-bold">
+                Welcome, my love! 💕
+              </p>
             </motion.div>
           )}
 
           {/* Romantic Quote */}
-          <motion.div
+          <motion.p
             animate={{ opacity: [0.7, 1, 0.7] }}
             transition={{ duration: 3, repeat: Infinity }}
-            className="text-center mt-4 sm:mt-6"
+            className="text-center text-white/80 text-sm italic font-dancing mt-4"
           >
-            <p className="text-white/80 text-xs sm:text-sm italic font-dancing px-2">
-              "Tumhara pyaar hai meri zindagi ka sabse haseen tohfa"
-            </p>
-          </motion.div>
+            "Tumhara pyaar hai meri zindagi ka sabse haseen tohfa"
+          </motion.p>
         </motion.div>
       </div>
     </div>
