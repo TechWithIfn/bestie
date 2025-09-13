@@ -193,7 +193,7 @@ const FavoriteDress: React.FC = () => {
     },
   ];
 
-  const openDressModal = (dress: DressItem) => setSelectedDress(dress);
+ const openDressModal = (dress: DressItem) => setSelectedDress(dress);
   const closeDressModal = () => setSelectedDress(null);
 
   const navigateDress = (direction: 'prev' | 'next') => {
@@ -215,6 +215,7 @@ const FavoriteDress: React.FC = () => {
       className="py-12 sm:py-20 px-2 sm:px-4 lg:px-8 bg-gradient-to-br from-rose-50 to-purple-100 dark:from-purple-900 dark:to-gray-900 w-full overflow-x-hidden"
     >
       <div className="max-w-7xl mx-auto w-full">
+        {/* Heading */}
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 50 }}
@@ -230,6 +231,7 @@ const FavoriteDress: React.FC = () => {
           </p>
         </motion.div>
 
+        {/* Grid Gallery */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6 lg:gap-8 px-2 sm:px-0">
           {favoriteDresses.map((dress, index) => (
             <motion.div
@@ -241,14 +243,16 @@ const FavoriteDress: React.FC = () => {
               className="group relative bg-white dark:bg-gray-800 rounded-xl sm:rounded-2xl shadow-xl overflow-hidden border border-rose-200 dark:border-purple-700 cursor-pointer w-full"
               onClick={() => openDressModal(dress)}
             >
+              {/* Card Image */}
               <div className="relative h-48 sm:h-56 md:h-64 overflow-hidden w-full">
                 <img
                   src={dress.image}
                   alt={dress.name}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 optimized-image max-w-full"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   loading="lazy"
                   decoding="async"
                 />
+                {/* Sparkle Effect */}
                 <motion.div
                   className="absolute top-3 right-3 opacity-0 group-hover:opacity-100"
                   animate={{ rotate: [0, 180, 360] }}
@@ -258,6 +262,8 @@ const FavoriteDress: React.FC = () => {
                 </motion.div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
+
+              {/* Card Text */}
               <div className="p-4">
                 <h3 className="text-lg font-bold text-gray-800 dark:text-white mb-2 flex items-center">
                   {dress.name}
@@ -267,12 +273,15 @@ const FavoriteDress: React.FC = () => {
                   {dress.description}
                 </p>
               </div>
+
+              {/* Hover Glow */}
               <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-pink-400/20 to-purple-400/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
             </motion.div>
           ))}
         </div>
       </div>
 
+      {/* Modal */}
       <AnimatePresence>
         {selectedDress && (
           <motion.div
@@ -286,16 +295,20 @@ const FavoriteDress: React.FC = () => {
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.8, opacity: 0 }}
-              className="relative max-w-4xl w-full bg-white dark:bg-gray-900 rounded-2xl overflow-hidden mx-4"
+              className="relative max-w-4xl w-full bg-white dark:bg-gray-900 rounded-2xl overflow-hidden mx-4 flex flex-col"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* FIXED IMAGE */}
-              <img
-                src={selectedDress.image}
-                alt={selectedDress.name}
-                className="w-full max-h-[80vh] object-contain mx-auto bg-black"
-                loading="eager"
-              />
+              {/* Modal Image */}
+              <div className="flex items-center justify-center bg-black">
+                <img
+                  src={selectedDress.image}
+                  alt={selectedDress.name}
+                  className="w-full max-h-[80vh] object-contain"
+                  loading="eager"
+                />
+              </div>
+
+              {/* Close Button */}
               <div className="absolute top-4 right-4">
                 <motion.button
                   whileHover={{ scale: 1.1 }}
@@ -306,14 +319,18 @@ const FavoriteDress: React.FC = () => {
                   <X className="w-6 h-6" />
                 </motion.button>
               </div>
+
+              {/* Text */}
               <div className="p-6">
-                <h3 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mb-4">
+                <h3 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mb-4 text-center">
                   {selectedDress.name}
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+                <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-center">
                   {selectedDress.description}
                 </p>
               </div>
+
+              {/* Navigation */}
               <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
