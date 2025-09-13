@@ -13,7 +13,7 @@ const VideoGallery: React.FC = () => {
       id: 1,
       title: 'Our First Dance',
       poster: 'https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop',
-      src: 'sample-video-1.mp4'
+      src: 'C:\Users\Irfan\OneDrive\Pictures\privet pic\single pic\WhatsApp Video 2025-09-04 at 10.56.33_522e144f.mp4'
     },
     {
       id: 2,
