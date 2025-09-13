@@ -193,7 +193,7 @@ const FavoriteDress: React.FC = () => {
     },
   ];
 
- const openDressModal = (dress: DressItem) => setSelectedDress(dress);
+  const openDressModal = (dress: DressItem) => setSelectedDress(dress);
   const closeDressModal = () => setSelectedDress(null);
 
   const navigateDress = (direction: 'prev' | 'next') => {
@@ -244,11 +244,11 @@ const FavoriteDress: React.FC = () => {
               onClick={() => openDressModal(dress)}
             >
               {/* Card Image */}
-              <div className="relative h-48 sm:h-56 md:h-64 overflow-hidden w-full">
+              <div className="relative w-full h-56 sm:h-64 md:h-72 overflow-hidden flex items-center justify-center bg-gray-100 dark:bg-gray-900">
                 <img
                   src={dress.image}
                   alt={dress.name}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="w-full h-full object-contain sm:object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                   decoding="async"
                 />
