@@ -121,145 +121,121 @@ const FavoriteDress: React.FC = () => {
     },
     {
       id: 19,
-      name: 'Brown Kurti',
       description: 'Simple yet classy, your charm is unmatched.',
       image: 'https://i.postimg.cc/DyPVtfQm/IMG-20250904-WA0016.jpg',
     },
     {
       id: 20,
-      name: 'Teal Lehenga',
       description: 'Unique and refreshing, teal enhances your glow.',
       image: 'https://i.postimg.cc/wTp8fRmS/IMG-20250904-WA0019.jpg',
     },
     {
       id: 21,
-      name: 'Grey Dress',
       description: 'Graceful and serene, you carry elegance everywhere.',
       image: 'https://i.postimg.cc/qq8fB49b/IMG-20250904-WA0020.jpg',
     },
     {
       id: 22,
-      name: 'Lavender Saree',
       description: 'Lavender makes you look divine and magical.',
       image: 'https://i.postimg.cc/mZMWyytY/IMG-20250904-WA0021.jpg',
     },
     {
       id: 23,
-      name: 'Navy Blue Gown',
       description: 'Royal and timeless, you shine in navy blue.',
       image: 'https://i.postimg.cc/Rhr5zNbJ/IMG-20250904-WA0022.jpg',
     },
     {
       id: 24,
-      name: 'Golden Suit',
       description: 'Like royalty, golden makes you look majestic.',
       image: 'https://i.postimg.cc/xCND7KgS/IMG-20250904-WA0023.jpg',
     },
     {
       id: 25,
-      name: 'Green Saree',
       description: 'Refreshing and beautiful, nature itself envies you.',
       image: 'https://i.postimg.cc/hG5RpCLr/IMG-20250904-WA0024.jpg',
     },
     {
       id: 26,
-      name: 'Black Kurti',
       description: 'Bold and stylish, black makes you stand out.',
       image: 'https://i.postimg.cc/GhwrWSZg/IMG-20250904-WA0025.jpg',
     },
     {
       id: 27,
-      name: 'Silver Lehenga',
       description: 'Shiny and gorgeous, you look ethereal.',
       image: 'https://i.postimg.cc/bvJj0Xtr/IMG-20250904-WA0026.jpg',
     },
     {
       id: 28,
-      name: 'Pink Gown',
       description: 'Soft yet elegant, pink gown enhances your beauty.',
       image: 'https://i.postimg.cc/Dw7hZ4fq/IMG-20250904-WA0027.jpg',
     },
     {
       id: 29,
-      name: 'Yellow Saree',
       description: 'Bright like the sun, you light up everything.',
       image: 'https://i.postimg.cc/X7f34kWj/IMG-20250904-WA0030.jpg',
     },
     {
       id: 30,
-      name: 'Classic Red Dress',
       description: 'Timeless and bold, red is forever your color.',
       image: 'https://i.postimg.cc/cLTS816P/IMG-20250904-WA0031.jpg',
     },
     {
       id: 31,
-      name: 'Classic Red Dress',
       description: 'Timeless and bold, red is forever your color.',
       image: 'https://i.postimg.cc/QNWhnrnW/IMG-20250910-WA0012.jpg',
     },
     {
       id: 32,
-      name: 'Classic Red Dress',
       description: 'Timeless and bold, red is forever your color.',
       image: 'https://i.postimg.cc/X7V1BfF7/IMG-20250815-174005-542.jpg',
     },
     {
       id: 33,
-      name: 'Classic Red Dress',
       description: 'Timeless and bold, red is forever your color.',
       image: 'https://i.postimg.cc/gkNSVxqy/IMG-20250820-090008-476.jpg',
     },
     {
       id: 34,
-      name: 'Classic Red Dress',
       description: 'Timeless and bold, red is forever your color.',
       image: 'https://i.postimg.cc/595kt7XR/IMG-20250820-090120-365.jpg',
     },
     {
       id: 35,
-      name: 'Classic Red Dress',
       description: 'Timeless and bold, red is forever your color.',
       image: 'https://i.postimg.cc/zvkdPvmr/IMG-20250821-211828-190.jpg',
     },
     {
       id: 36,
-      name: 'Classic Red Dress',
       description: 'Timeless and bold, red is forever your color.',
       image: 'https://i.postimg.cc/zvNtjWc7/IMG-20250823-212920-880.jpg',
     },
     {
       id: 37,
-      name: 'Classic Red Dress',
       description: 'Timeless and bold, red is forever your color.',
       image: 'https://i.postimg.cc/NMmCmbpL/IMG-20250823-220816-539.jpg',
     },
     {
       id: 38,
-      name: 'Classic Red Dress',
       description: 'Timeless and bold, red is forever your color.',
       image: 'https://i.postimg.cc/pdg1m3Qg/IMG-20250823-220817-715.jpg',
     },
     {
       id: 39,
-      name: 'Classic Red Dress',
       description: 'Timeless and bold, red is forever your color.',
       image: 'https://i.postimg.cc/qvvFSsMZ/IMG-20250823-220826-006.jpg',
     },
     {
       id: 40,
-      name: 'Classic Red Dress',
       description: 'Timeless and bold, red is forever your color.',
       image: 'https://i.postimg.cc/RVR8gs9H/IMG-20250823-220836-580.jpg',
     },
     {
       id: 41,
-      name: 'Classic Red Dress',
       description: 'Timeless and bold, red is forever your color.',
       image: 'https://i.postimg.cc/52KrVXX9/IMG-20250901-174539-641.jpg',
     },
     {
       id: 42,
-      name: 'Classic Red Dress',
       description: 'Timeless and bold, red is forever your color.',
       image: 'https://i.postimg.cc/TYGFqM8x/IMG-20250901-204301-801.jpg',
     },
@@ -296,10 +272,10 @@ const FavoriteDress: React.FC = () => {
           className="text-center mb-8 sm:mb-16 px-2 sm:px-4"
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-rose-600 to-purple-600 bg-clip-text text-transparent mb-4">
-            Beautiful Collection
+            Beautiful Of Picture Collection
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-gray-700 dark:text-gray-300">
-            Elegant styles for every occasion 👗
+            Elegant styles for every pictures 💫
           </p>
         </motion.div>
 
