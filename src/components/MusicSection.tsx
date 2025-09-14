@@ -43,7 +43,7 @@ const MusicSection: React.FC = () => {
       id: 1,
       title: "Tum Hi Ho",
       artist: "Aashiqui 2 - Arijit Singh",
-      src: "/audio/tum-hi-ho.mp3",
+      src: "https://jumpshare.com/s/GVygfyLsE56GhEuQzMM0",
       duration: "4:22",
       cover:
         "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop",
