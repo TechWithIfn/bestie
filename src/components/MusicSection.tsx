@@ -5,7 +5,6 @@ import {
   VolumeX,
   SkipForward,
   SkipBack,
-  Music,
   Play,
   Pause,
   Heart,
@@ -38,51 +37,34 @@ const MusicSection: React.FC = () => {
   const [isShuffled, setIsShuffled] = useState(false);
   const [isRepeating, setIsRepeating] = useState(false);
 
+  // ✅ Publicly hosted direct MP3 links
   const songs: Song[] = [
     {
       id: 1,
-      title: "Tum Hi Ho",
-      artist: "Aashiqui 2 - Arijit Singh",
-      src: "https://jumpshare.com/s/GVygfyLsE56GhEuQzMM0",
-      duration: "4:22",
+      title: "Acoustic Breeze",
+      artist: "Bensound",
+      src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+      duration: "5:22",
       cover:
         "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop",
     },
     {
       id: 2,
-      title: "Tere Bina",
-      artist: "Heropanti - Mustafa Zahid",
-      src: "/audio/tere-bina.mp3",
-      duration: "4:15",
+      title: "Sunny Morning",
+      artist: "Bensound",
+      src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+      duration: "6:15",
       cover:
         "https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop",
     },
     {
       id: 3,
-      title: "Sarphira Sa Main Musafir",
-      artist: "Tamasha - Arijit Singh",
-      src: "/audio/sarphira-sa-main-musafir.mp3",
-      duration: "3:58",
+      title: "Love Theme",
+      artist: "Instrumental",
+      src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+      duration: "4:40",
       cover:
         "https://images.pexels.com/photos/1382735/pexels-photo-1382735.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop",
-    },
-    {
-      id: 4,
-      title: "Dhoonde Akhiyaan",
-      artist: "Bhaag Milkha Bhaag - Javed Bashir",
-      src: "/audio/dhoonde-akhiyaan.mp3",
-      duration: "4:45",
-      cover:
-        "https://images.pexels.com/photos/1391498/pexels-photo-1391498.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop",
-    },
-    {
-      id: 5,
-      title: "Dil Ka Jo Haal Hai",
-      artist: "Pyaar Kiya To Darna Kya - Udit Narayan",
-      src: "/audio/dil-ka-jo-haal-hai.mp3",
-      duration: "5:12",
-      cover:
-        "https://images.pexels.com/photos/1024866/pexels-photo-1024866.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop",
     },
   ];
 
@@ -123,7 +105,6 @@ const MusicSection: React.FC = () => {
   const togglePlay = () => {
     const audio = audioRef.current;
     if (!audio) return;
-
     if (isPlaying) {
       audio.pause();
     } else {
