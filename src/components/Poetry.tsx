@@ -11,228 +11,227 @@ const Poetry: React.FC = () => {
   const [isTyping, setIsTyping] = useState(false);
 
   const shayariCollection: Shayari[] = [
-    {
-      id: 1,
-      title: 'Mohabbat Ka Izhaar',
-      lines: [
-        'Shabnam ki tarah tum ho mere dil mein basi',
-        'Tumhara pyaar hai meri zindagi ki roshni',
-        'Har subah tumhara intezaar karta hun',
-        'Tum ho to har din eid ka din lagta hai'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 2,
-      title: 'Tumhari Muskaan',
-      lines: [
-        'Tumhari muskaan dekh kar dil khush ho jata hai',
-        'Jaise phoolon mein khushboo, tumhare chehre mein noor hai',
-        'Har pal tumhare saath guzarna chahta hun',
-        'Tum ho meri duniya, mera sukoon'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 3,
-      title: 'Ishq Ki Dastaan',
-      lines: [
-        'Ishq ki ye dastaan tumhare naam hai',
-        'Dil ki har dhadak mein tumhara paigham hai',
-        'Mohabbat mein tumhara hi khayal aata hai',
-        'Tum ho meri rooh, mera imaan'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 4,
-      title: 'Khwaabon Ki Malka',
-      lines: [
-        'Khwaabon ki malka ho tum meri',
-        'Har raat tumhara intezaar karta hun',
-        'Sapnon mein bhi tumhara chehra nazar aata hai',
-        'Tum ho meri zindagi ka sahara'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 5,
-      title: 'Dil Ki Baat',
-      lines: [
-        'Dil ki baat kehna mushkil hai',
-        'Tumhare bina jeena mushkil hai',
-        'Har lamha tumhare saath bitana chahta hun',
-        'Tum ho meri mohabbat ka afsana'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 6,
-      title: 'Tumhara Intezaar',
-      lines: [
-        'Tumhara intezaar karta rehta hun',
-        'Tumhari awaaz sunne ko dil tadapta hai',
-        'Har message mein tumhara pyaar milta hai',
-        'Tum ho meri zindagi ki khushi'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 7,
-      title: 'Mohabbat Ki Raat',
-      lines: [
-        'Mohabbat ki raat mein tumhara khayal aaya',
-        'Dil mein ek ajeeb sa ehsaas aaya',
-        'Tumhare pyaar mein doob jana chahta hun',
-        'Tum ho meri zindagi ka maqsad'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 8,
-      title: 'Pyaar Ka Ehsaas',
-      lines: [
-        'Pyaar ka ehsaas tumhare saath aaya',
-        'Dil mein ek naya jazbaat aaya',
-        'Tumhare bina sab kuchh soona lagta hai',
-        'Tum ho meri rooh ka hissa'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 9,
-      title: 'Tumhara Saath',
-      lines: [
-        'Tumhara saath ho to koi gham nahi',
-        'Tumhare pyaar mein koi kam nahi',
-        'Har mushkil aasan lagti hai tumhare saath',
-        'Tum ho meri zindagi ki raunak'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 10,
-      title: 'Dil Se Dil Tak',
-      lines: [
-        'Dil se dil tak ka ye rishta hai',
-        'Mohabbat mein tumhara hi qissa hai',
-        'Har pal tumhare saath jeena chahta hun',
-        'Tum ho meri zindagi ka nasha'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 11,
-      title: 'Shabnam Ki Tarah',
-      lines: [
-        'Shabnam ki tarah tum ho mere dil mein',
-        'Subah ki pehli kiran ki tarah',
-        'Tumhara pyaar hai meri zindagi mein',
-        'Tum ho mera sabse haseen sapna'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 12,
-      title: 'Mohabbat Ka Rang',
-      lines: [
-        'Mohabbat ka rang tumhare naam hai',
-        'Dil ki har beat mein tumhara paigham hai',
-        'Pyaar ki ye duniya tumhare saath hai',
-        'Tum ho meri zindagi ka imaan'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 13,
-      title: 'Tumhara Khayal',
-      lines: [
-        'Tumhara khayal dil mein basa hai',
-        'Mohabbat mein tumhara hi raaja hai',
-        'Har pal tumhare saath rehna chahta hun',
-        'Tum ho meri zindagi ka sahara'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 14,
-      title: 'Pyaar Ki Shaam',
-      lines: [
-        'Pyaar ki shaam tumhare saath hai',
-        'Dil mein bas tumhara hi khayal hai',
-        'Mohabbat mein tumhara intezaar hai',
-        'Tum ho meri zindagi ka ujala'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 15,
-      title: 'Dil Ki Duniya',
-      lines: [
-        'Dil ki duniya mein bas tum ho',
-        'Mohabbat ki raah mein bas tum ho',
-        'Har khushi mein tumhara saath chahiye',
-        'Tum ho meri zindagi ki raunak'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 16,
-      title: 'Tumhara Pyaar',
-      lines: [
-        'Tumhara pyaar hai meri zindagi',
-        'Tumhari muskaan hai meri khushi',
-        'Har pal tumhare saath bitana chahta hun',
-        'Tum ho mera sabse pyaara sapna'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 17,
-      title: 'Mohabbat Ka Jazbaat',
-      lines: [
-        'Mohabbat ka jazbaat tumhare saath hai',
-        'Dil ki har baat tumhare saath hai',
-        'Pyaar mein tumhara hi intezaar hai',
-        'Tum ho meri zindagi ka maqsad'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 18,
-      title: 'Tumhara Saath',
-      lines: [
-        'Tumhara saath ho to sab kuchh hai',
-        'Tumhare bina kuchh bhi nahi hai',
-        'Mohabbat mein tumhara hi naam hai',
-        'Tum ho meri zindagi ka afsana'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 19,
-      title: 'Pyaar Ka Ehsaas',
-      lines: [
-        'Pyaar ka ehsaas tumhare saath aaya',
-        'Dil mein ek naya jazbaat aaya',
-        'Mohabbat mein tumhara hi khayal hai',
-        'Tum ho meri rooh ka hissa'
-      ],
-      author: 'Irfan'
-    },
-    {
-      id: 20,
-      title: 'Hamesha Ke Liye',
-      lines: [
-        'Hamesha ke liye tumhara saath chahiye',
-        'Zindagi bhar tumhara pyaar chahiye',
-        'Har pal tumhare saath rehna hai',
-        'Tum ho meri zindagi ki sab se badi khushi'
-      ],
-      author: 'Irfan'
-    }
-  ];
-
+   {
+    id: 1,
+    title: 'Mohabbat Ka Izhaar',
+    lines: [
+      'Dil ka haal sirf tum samajh paate ho,',
+      'Meri khamoshi mein bhi tum nazar aate ho,',
+      'Har dua mein tumhara hi zikr hota hai,',
+      'Meri rooh ka sukoon tum mein bas jata hai'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 2,
+    title: 'Tumhari Muskaan',
+    lines: [
+      'Tumhari muskaan mere gham mita deti hai,',
+      'Jaise andheron ko roshni mita deti hai,',
+      'Tumhare chehre ka noor hai kuch aisa,',
+      'Jo dil ke zakhmon ko bhi dawa deti hai'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 3,
+    title: 'Ishq Ki Dastaan',
+    lines: [
+      'Ishq ki dastaan humne tumse likhi hai,',
+      'Har shayari tumhare naam ki likhi hai,',
+      'Na mohabbat mein koi aur tasveer chahiye,',
+      'Tum ho bas tum, aur tumhari hi zarurat likhi hai'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 4,
+    title: 'Yaadon Ka Safar',
+    lines: [
+      'Yaadon ka ek safar hai jo khatam nahi hota,',
+      'Tumse juda hone ka gham kam nahi hota,',
+      'Har lamha tumhari tasveer aankhon mein rehti hai,',
+      'Tum bin dil ka sukoon hasil nahi hota'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 5,
+    title: 'Wafadari',
+    lines: [
+      'Wafadari ka matlab tumse seekha hai,',
+      'Har gham mein tumhe apna dekha hai,',
+      'Zamana jo keh de tumse door ho jaun,',
+      'Meri rooh ne bas tumhe apna likha hai'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 6,
+    title: 'Sukoon',
+    lines: [
+      'Tumhari baahon mein sukoon milta hai,',
+      'Jaise bechain dil ko junoon milta hai,',
+      'Mohabbat mein tum meri manzil ho,',
+      'Tumse milkar har dard ka junoon silta hai'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 7,
+    title: 'Mohabbat Ki Raat',
+    lines: [
+      'Chandni raat mein tumhari yaad aayi,',
+      'Dil ki har ek dhadkan tumhari taraf gayi,',
+      'Mohabbat ka jazbaat kuch aisa tha,',
+      'Har dua mein tumhari tasveer samayi'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 8,
+    title: 'Dil Se Dil Tak',
+    lines: [
+      'Dil se dil tak ka safar tumse juda hai,',
+      'Har pal ka har asar tumse juda hai,',
+      'Mohabbat mein tum meri rooh ban gaye,',
+      'Har khushi ka pehla safar tumse juda hai'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 9,
+    title: 'Pyaar Ka Ehsaas',
+    lines: [
+      'Pyaar ka ehsaas tumse juda hai,',
+      'Har pal ka jazbaat tumse juda hai,',
+      'Tum bin lagta hai zindagi adhoori,',
+      'Tumhari muskaan hi meri rooh ki dawa hai'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 10,
+    title: 'Hamesha Ke Liye',
+    lines: [
+      'Hamesha ke liye tumhara saath chahiye,',
+      'Har dua mein tumhara haath chahiye,',
+      'Zindagi ka safar adhura hai tum bin,',
+      'Har lamha tumhari mohabbat ka saath chahiye'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 11,
+    title: 'Tumhari Yaad',
+    lines: [
+      'Tumhari yaad se dil bhar aata hai,',
+      'Har pal tumhara chehra nazar aata hai,',
+      'Mohabbat ka rang aur gehra ho jata hai,',
+      'Jab raaton mein tumhara khayal aata hai'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 12,
+    title: 'Dil Ki Duniya',
+    lines: [
+      'Dil ki duniya mein bas tum hi ho,',
+      'Har khushi aur gham mein tum hi ho,',
+      'Mohabbat ka asal matlab tum hi ho,',
+      'Zindagi ke har pal mein tum hi ho'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 13,
+    title: 'Khushi Ka Rang',
+    lines: [
+      'Tumhari khushi meri rooh ka sukoon hai,',
+      'Tumhari muskaan meri zindagi ka junoon hai,',
+      'Mohabbat tumse hi hai aur tumse hi rahegi,',
+      'Tum bin har lamha adhoora junoon hai'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 14,
+    title: 'Tere Bina',
+    lines: [
+      'Tere bina zindagi adhoori hai,',
+      'Jaise sitaron ke bina raat andheri hai,',
+      'Tum meri rooh ka sabse khoobsurat hissa ho,',
+      'Tumhare bina zindagi sirf ek tasveer hai'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 15,
+    title: 'Mohabbat Ka Safar',
+    lines: [
+      'Mohabbat ka safar tumhare saath hai,',
+      'Har manzil ka sahara tumhare haath hai,',
+      'Tum bin lagta hai raaste veeran,',
+      'Tum hi meri zindagi ka jazbaat ho'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 16,
+    title: 'Dil Ki Dhadkan',
+    lines: [
+      'Dil ki har dhadkan tumse juda hai,',
+      'Har ek lamha tumhari dua hai,',
+      'Tumhari muskaan mein hi meri rooh basti hai,',
+      'Tum meri mohabbat ka sabse khoobsurat sila ho'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 17,
+    title: 'Wafa Ka Rishta',
+    lines: [
+      'Wafa ka rishta tumse juda hai,',
+      'Dil ka har jazba tumse juda hai,',
+      'Tum bin lagta hai zindagi tanha,',
+      'Tum hi ho jahan ka sabse pyaara silsila'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 18,
+    title: 'Sukoon Ka Safar',
+    lines: [
+      'Tumhari baaton mein sukoon milta hai,',
+      'Har gham se chhutkarra milta hai,',
+      'Tum meri rooh ka armaan ban gaye ho,',
+      'Tumse milkar dil ko jannat milta hai'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 19,
+    title: 'Yaadon Ki Raat',
+    lines: [
+      'Yaadon ki raat mein tum nazar aate ho,',
+      'Sapnon mein aakar dil ko behlaate ho,',
+      'Tum bin lagta hai sab soona soona,',
+      'Tumhi meri mohabbat ka aakhri sahara ho'
+    ],
+    author: 'Irfan'
+  },
+  {
+    id: 20,
+    title: 'Mohabbat Ka Jazba',
+    lines: [
+      'Mohabbat ka jazba tumhari rooh se juda hai,',
+      'Har pal ka rang tumhari muskaan se juda hai,',
+      'Tum bin lagta hai zindagi bejaan,',
+      'Tum meri mohabbat ka sabse khoobsurat nasha ho'
+    ],
+    author: 'Irfan'
+  }
+];
   useEffect(() => {
     if (!inView) return;
 
