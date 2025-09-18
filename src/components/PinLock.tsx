@@ -23,11 +23,11 @@ const PinLock: React.FC<PinLockProps> = ({ onUnlock }) => {
       const newHeart = {
         id: Date.now(),
         x: Math.random() * 100,
-        y: Math.random() * 100,
-        size: Math.random() * 5 + 2,
+        y: 100,
+        size: Math.random() * 8 + 4,
       };
-      setHearts((prev) => [...prev.slice(-25), newHeart]);
-    }, 600);
+      setHearts((prev) => [...prev.slice(-30), newHeart]);
+    }, 800);
     return () => clearInterval(interval);
   }, []);
 
@@ -41,13 +41,13 @@ const PinLock: React.FC<PinLockProps> = ({ onUnlock }) => {
         setTimeout(() => {
           if (value === correctPin) {
             setIsUnlocked(true);
-            setTimeout(() => onUnlock(), 1500); // smooth exit
+            setTimeout(() => onUnlock(), 2000);
           } else {
             setError("Galat PIN! Try again, my love 💕");
             setPin("");
             setIsLoading(false);
           }
-        }, 1000);
+        }, 1200);
       }
     }
   };
@@ -73,20 +73,19 @@ const PinLock: React.FC<PinLockProps> = ({ onUnlock }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-gradient-to-br from-rose-500 via-pink-600 to-purple-700 dark:from-purple-900 dark:via-rose-900 dark:to-pink-900 overflow-hidden min-h-screen w-full">
+    <div className="fixed inset-0 z-50 bg-gradient-to-br from-pink-500 via-rose-600 to-purple-800 overflow-hidden min-h-screen w-full">
       {/* Floating Sparkles */}
       <AnimatePresence>
         {hearts.map((heart) => (
           <motion.div
             key={heart.id}
-            initial={{ opacity: 0, scale: 0 }}
+            initial={{ opacity: 0, y: 0 }}
             animate={{
               opacity: [0, 1, 0],
-              scale: [0, 1, 0],
-              y: [0, -200],
+              y: [-50, -200],
             }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 4, ease: "easeOut" }}
+            transition={{ duration: 5, ease: "easeOut" }}
             className="absolute pointer-events-none"
             style={{
               left: `${heart.x}%`,
@@ -103,10 +102,10 @@ const PinLock: React.FC<PinLockProps> = ({ onUnlock }) => {
       {/* Lock Screen Content */}
       <div className="relative z-10 min-h-screen flex items-center justify-center p-4">
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, y: 40 }}
+          initial={{ opacity: 0, scale: 0.7, y: 50 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 1 }}
-          className="rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl w-full max-w-xs sm:max-w-sm md:max-w-md backdrop-blur-lg bg-white/10 border border-white/20"
+          className="rounded-3xl p-8 shadow-2xl w-full max-w-md backdrop-blur-2xl bg-white/10 border border-white/30"
         >
           {/* Title */}
           <div className="text-center mb-6">
@@ -114,30 +113,30 @@ const PinLock: React.FC<PinLockProps> = ({ onUnlock }) => {
               animate={isLoading ? { scale: [1, 1.2, 1] } : {}}
               transition={{ duration: 0.6, repeat: Infinity }}
             >
-              <Lock className="w-14 h-14 sm:w-16 sm:h-16 text-white mx-auto mb-4" />
+              <Lock className="w-16 h-16 text-white mx-auto mb-4 drop-shadow-lg" />
             </motion.div>
-            <h1 className="text-2xl md:text-3xl font-bold text-white font-playfair">
+            <h1 className="text-3xl font-bold text-white font-playfair drop-shadow-md">
               For My Beautiful Shabnam
             </h1>
-            <p className="text-sm text-white/90 font-dancing mt-1">
+            <p className="text-base text-white/90 font-dancing mt-2">
               Enter the year we met 💕
             </p>
-            <p className="text-xs text-white/70 italic mt-1">
+            <p className="text-sm text-white/70 italic mt-1">
               Hint: The year that changed everything ✨
             </p>
           </div>
 
           {/* PIN Dots */}
-          <div className="flex justify-center gap-3 mb-6">
+          <div className="flex justify-center gap-4 mb-8">
             {[...Array(4)].map((_, i) => (
               <motion.div
                 key={i}
                 animate={{
-                  scale: pin.length === i ? 1.2 : 1,
+                  scale: pin.length === i ? 1.3 : 1,
                   backgroundColor:
-                    pin.length > i ? "#ec4899" : "rgba(255,255,255,0.15)",
+                    pin.length > i ? "#ec4899" : "rgba(255,255,255,0.2)",
                 }}
-                className="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl font-bold border border-white/40"
+                className="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl font-bold border border-white/40 shadow-lg"
               >
                 {pin.length > i ? "•" : ""}
               </motion.div>
@@ -160,13 +159,13 @@ const PinLock: React.FC<PinLockProps> = ({ onUnlock }) => {
 
           {/* Error */}
           {error && (
-            <p className="text-center text-red-200 font-medium bg-red-500/20 rounded-lg p-2 mb-4">
+            <p className="text-center text-red-200 font-medium bg-red-500/30 rounded-lg p-2 mb-4">
               {error}
             </p>
           )}
 
           {/* Keypad */}
-          <div className="grid grid-cols-3 gap-3 mb-6">
+          <div className="grid grid-cols-3 gap-4 mb-8">
             {[1, 2, 3, 4, 5, 6, 7, 8, 9, "clear", 0, "back"].map((key, i) => (
               <motion.button
                 key={i}
@@ -177,7 +176,7 @@ const PinLock: React.FC<PinLockProps> = ({ onUnlock }) => {
                   else handleKeyPress(key.toString());
                 }}
                 disabled={isLoading}
-                className={`h-12 sm:h-14 md:h-16 rounded-xl font-bold shadow-md ${
+                className={`h-14 rounded-2xl font-bold shadow-lg transition-all duration-300 ${
                   typeof key === "number"
                     ? "bg-gradient-to-br from-pink-400 to-rose-500 text-white"
                     : key === "clear"
@@ -197,8 +196,8 @@ const PinLock: React.FC<PinLockProps> = ({ onUnlock }) => {
               animate={{ opacity: 1, scale: 1 }}
               className="text-center"
             >
-              <Heart className="w-12 h-12 text-green-400 fill-green-300 mx-auto mb-2" />
-              <p className="text-green-200 font-bold">
+              <Heart className="w-14 h-14 text-green-400 fill-green-300 mx-auto mb-2 animate-bounce" />
+              <p className="text-green-200 font-bold text-lg">
                 Welcome, my love! 💕
               </p>
             </motion.div>
@@ -208,7 +207,7 @@ const PinLock: React.FC<PinLockProps> = ({ onUnlock }) => {
           <motion.p
             animate={{ opacity: [0.7, 1, 0.7] }}
             transition={{ duration: 3, repeat: Infinity }}
-            className="text-center text-white/80 text-sm italic font-dancing mt-4"
+            className="text-center text-white/90 text-base italic font-dancing mt-6 drop-shadow-lg"
           >
             "Tumhara pyaar hai meri zindagi ka sabse haseen tohfa"
           </motion.p>
